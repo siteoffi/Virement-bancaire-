@@ -95,6 +95,15 @@ document.getElementById("transferForm")
     .getElementById("beneficiary").value.trim();
 
   const account = document
+    .
+document.getElementById("transferForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const beneficiary = document
+    .getElementById("beneficiary").value.trim();
+
+  const account = document
     .getElementById("account").value.trim();
 
   const amount = Number(
@@ -116,12 +125,29 @@ document.getElementById("transferForm")
 
   balance = Math.round((balance - amount) * 100) / 100;
 
+  const now = new Date();
+
   const transaction = {
     beneficiary,
     reference: account,
     amount,
-    date: new Date().toLocaleString("fr-FR")
+    date: now.toLocaleString("fr-FR"),
+    remainingBalance: balance
   };
+
+  transactions.unshift(transaction);
+
+  saveData();
+  updateDashboard();
+
+  sessionStorage.setItem(
+    "iban_demo_receipt",
+    JSON.stringify(transaction)
+  );
+
+  window.location.href = "receipt.html";
+});
+
 
   transactions.unshift(transaction);
 
