@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reçu de simulation - IBAN</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 25px 16px;
+      background: #070e20;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .receipt {
+      max-width: 520px;
+      margin: 35px auto;
+      padding: 28px;
+      background: #101b32;
+      border: 1px solid #263d63;
+      border-radius: 20px;
+    }
+
+    .brand {
+      color: #438dff;
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .subtitle {
+      color: #9aacc8;
+      letter-spacing: 3px;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .notice {
+      margin: 25px 0;
+      padding: 13px;
+      background: #302719;
+      color: #ffd58a;
+      border: 1px solid #86652c;
+      border-radius: 9px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    h1 { font-size: 24px; }
+
+    .amount {
+      font-size: 34px;
+      font-weight: bold;
+      color: #55a0ff;
+      margin: 25px 0;
+    }
+
+    .line {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid #263650;
+    }
+
+    .label { color: #9aacc8; }
+    .value {
+      text-align: right;
+      overflow-wrap: anywhere;
+      font-weight: bold;
+    }
+
+    .balance {
+      margin-top: 25px;
+      padding: 18px;
+      background: #173a72;
+      border-radius: 12px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 15px;
+      border: 0;
+      border-radius: 10px;
+      background: #347fe8;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .back {
+      background: #263650;
+    }
+
+    @media print {
+      body { background: white; color: black; }
+      .receipt { background: white; color: black; }
+      button { display: none; }
+      .line { border-color: #ddd; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="receipt">
+    <div class="brand">IBAN</div>
+    <div class="subtitle">BANQUE VIRTUELLE</div>
+
+    <div class="notice">
+      SIMULATION — AUCUN VIREMENT RÉEL EFFECTUÉ
+    </div>
+
+    <h1>Récapitulatif de l'opération</h1>
+    <p>Virement virtuel enregistré</p>
+
+    <div class="amount" id="amount">—</div>
+
+    <div class="line">
+      <span class="label">Bénéficiaire</span>
+      <span class="value" id="beneficiary">—</span>
+    </div>
+
+    <div class="line">
+      <span class="label">Référence saisie</span>
+      <span class="value" id="reference">—</span>
+    </div>
+
+    <div class="line">
+      <span class="label">Date et heure</span>
+      <span class="value" id="date">—</span>
+    </div>
+
+    <div class="balance">
+      <div class="label">Solde virtuel restant</div>
+      <h2 id="remainingBalance">—</h2>
+    </div>
+
+    <button onclick="window.print()">Imprimer le récapitulatif</button>
+    <button class="back" onclick="window.location.href='index.html'">
+      Retour au tableau de bord
+    </button>
+  </main>
+
+  <script>
+    const raw = sessionStorage.getItem("iban_demo_receipt");
+
+    if (!raw) {
+      document.querySelector(".receipt").innerHTML =
+        "<h2>Récapitulatif indisponible</h2>" +
+        "<p>Aucune simulation récente à afficher.</p>" +
+        "<button onclick=\"location.href='index.html'\">Retour</button>";
+    } else {
+      const receipt = JSON.parse(raw);
+
+      const money = value => new Intl.NumberFormat("fr-FR", {
+        style: "currency",
+        currency: "EUR"
+      }).format(value);
+
+      document.getElementById("amount").textContent =
+        money(receipt.amount);
+
+      document.getElementById("beneficiary").textContent =
+        receipt.beneficiary;
+
+      document.getElementById("reference").textContent =
+        receipt.reference;
+
+      document.getElementById("date").textContent =
+        receipt.date;
+
+      document.getElementById("remainingBalance").textContent =
+        money(receipt.remainingBalance);
+    }
+  </script>
+
+</body>
+</html>
