@@ -1,1 +1,114 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050d20">
+  <title>IBAN - Banque Virtuelle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo-banner">
+  ENVIRONNEMENT DE DÉMONSTRATION — AUCUN ARGENT RÉEL
+</div>
+
+<header>
+  <a href="#" class="logo">
+    <span class="logo-icon">▥</span>
+    <span>IBAN<small> BANQUE VIRTUELLE</small></span>
+  </a>
+
+  <button class="menu-btn" id="menuBtn">☰</button>
+
+  <nav id="navigation">
+    <a href="#accueil">Accueil</a>
+    <a href="#virement">Virements</a>
+    <a href="#historique">Historique</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <div>
+    <span class="tag">● PLATEFORME VIRTUELLE</span>
+    <h1>Bienvenue sur <span>IBAN</span></h1>
+    <p>Gérez vos opérations de démonstration dans une interface bancaire moderne.</p>
+  </div>
+</section>
+
+<section class="dashboard">
+  <div class="balance-card">
+    <p>Solde virtuel disponible</p>
+    <h2 id="balance">2 500,00 €</h2>
+    <small>Solde fictif de démonstration</small>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <span>↗</span>
+      <p>Virements simulés</p>
+      <h3 id="sentCount">0</h3>
+    </div>
+    <div class="stat-card">
+      <span>◷</span>
+      <p>Opérations</p>
+      <h3 id="totalCount">0</h3>
+    </div>
+  </div>
+</section>
+
+<section class="transfer-section" id="virement">
+  <div class="section-heading">
+    <span class="tag">ESPACE TRANSFERT</span>
+    <h2>Effectuer un virement virtuel</h2>
+    <p>Cette opération modifie uniquement le solde de démonstration.</p>
+  </div>
+
+  <form id="transferForm">
+    <label>Nom du bénéficiaire</label>
+    <input id="beneficiary" type="text"
+      placeholder="Ex : Jean Dupont" required>
+
+    <label>Référence de compte fictive</label>
+    <input id="account" type="text"
+      placeholder="Ex : DEMO-123456" required>
+
+    <label>Montant du virement (€)</label>
+    <input id="amount" type="number"
+      placeholder="Ex : 150" min="0.01"
+      max="100000" step="0.01" required>
+
+    <button class="primary-btn" type="submit">
+      Simuler le virement →
+    </button>
+
+    <p id="message" aria-live="polite"></p>
+  </form>
+</section>
+
+<section class="history-section" id="historique">
+  <div class="section-heading">
+    <span class="tag">ACTIVITÉ</span>
+    <h2>Historique des opérations</h2>
+  </div>
+
+  <div id="historyList" class="history-list">
+    <p class="empty">Aucune opération pour le moment.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-logo">IBAN</div>
+  <p>Plateforme indépendante de simulation bancaire.</p>
+  <p class="warning">Aucun établissement bancaire. Aucun virement réel.
+  Aucune preuve de paiement.</p>
+  <small>© 2026 IBAN - Démonstration uniquement.</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
