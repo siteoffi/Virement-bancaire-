@@ -1,5 +1,5 @@
 
-const INITIAL_BALANCE = 2500;
+const INITIAL_BALANCE = 150000000;
 
 let balance = Number(
   localStorage.getItem("iban_demo_balance")
